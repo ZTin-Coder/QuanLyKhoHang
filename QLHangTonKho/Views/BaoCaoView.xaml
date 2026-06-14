@@ -1,0 +1,188 @@
+﻿<UserControl x:Class="QLHangTonKho.Views.BaoCaoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:QLHangTonKho.ViewModels">
+
+    <UserControl.DataContext>
+        <vm:BaoCaoViewModel/>
+    </UserControl.DataContext>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Background="#F1F5F9">
+        <StackPanel Margin="20">
+
+            <!-- Tiêu đề -->
+            <TextBlock Text="📊 BÁO CÁO THỐNG KÊ"
+                       FontSize="24" FontWeight="Bold" Foreground="#1E293B"
+                       Margin="0,0,0,16"/>
+            <!-- Bộ lọc -->
+            <Border Background="White" CornerRadius="12"
+        BorderBrush="#E2E8F0" BorderThickness="1" Padding="20,16" Margin="0,0,0,20">
+                <WrapPanel VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <TextBlock Text="Từ ngày:" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="14" FontWeight="SemiBold"/>
+                    <DatePicker SelectedDate="{Binding TuNgay}" Margin="0,0,20,0" Width="140" Height="36"
+                    FontSize="13" BorderThickness="1" BorderBrush="#CBD5E1"/>
+
+                    <TextBlock Text="Đến ngày:" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="14" FontWeight="SemiBold"/>
+                    <DatePicker SelectedDate="{Binding DenNgay}" Margin="0,0,20,0" Width="140" Height="36"
+                    FontSize="13" BorderThickness="1" BorderBrush="#CBD5E1"/>
+
+                    <Button Content="📊 Xem báo cáo" Height="38" Padding="24,0"
+                Background="#2563EB" Foreground="White" BorderThickness="0" Cursor="Hand"
+                Command="{Binding XemBaoCaoCommand}" Margin="0,0,12,0"
+                FontSize="13" FontWeight="SemiBold"/>
+
+                    <!-- THÊM NÚT XUẤT EXCEL -->
+                    <Button Content="📎 Xuất Excel" Height="38" Padding="24,0"
+                Background="#16A34A" Foreground="White" BorderThickness="0" Cursor="Hand"
+                Command="{Binding ExportExcelCommand}"
+                FontSize="13" FontWeight="SemiBold"/>
+                </WrapPanel>
+            </Border>
+
+            <!-- 4 Thống kê nhanh -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="White" CornerRadius="12"
+                        BorderBrush="#E2E8F0" BorderThickness="1" Padding="20,16">
+                    <StackPanel>
+                        <TextBlock Text="📦" FontSize="32"/>
+                        <TextBlock Text="TỔNG HÀNG HÓA" Foreground="#64748B" FontSize="11" FontWeight="SemiBold" Margin="0,8,0,4"/>
+                        <TextBlock Text="{Binding TongHangHoa}" FontSize="32" FontWeight="Bold" Foreground="#2563EB"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Background="White" CornerRadius="12"
+                        BorderBrush="#E2E8F0" BorderThickness="1" Padding="20,16">
+                    <StackPanel>
+                        <TextBlock Text="📥" FontSize="32"/>
+                        <TextBlock Text="TỔNG NHẬP KHO" Foreground="#64748B" FontSize="11" FontWeight="SemiBold" Margin="0,8,0,4"/>
+                        <TextBlock Text="{Binding TongNhap, StringFormat={}{0:N0} ₫}" FontSize="18" FontWeight="Bold" Foreground="#16A34A"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="4" Background="White" CornerRadius="12"
+                        BorderBrush="#E2E8F0" BorderThickness="1" Padding="20,16">
+                    <StackPanel>
+                        <TextBlock Text="📤" FontSize="32"/>
+                        <TextBlock Text="TỔNG XUẤT KHO" Foreground="#64748B" FontSize="11" FontWeight="SemiBold" Margin="0,8,0,4"/>
+                        <TextBlock Text="{Binding TongXuat, StringFormat={}{0:N0} ₫}" FontSize="18" FontWeight="Bold" Foreground="#DC2626"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="6" Background="White" CornerRadius="12"
+                        BorderBrush="#E2E8F0" BorderThickness="1" Padding="20,16">
+                    <StackPanel>
+                        <TextBlock Text="⚠️" FontSize="32"/>
+                        <TextBlock Text="HÀNG SẮP HẾT" Foreground="#64748B" FontSize="11" FontWeight="SemiBold" Margin="0,8,0,4"/>
+                        <TextBlock Text="{Binding SoHangSapHet}" FontSize="32" FontWeight="Bold" Foreground="#E67E22"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Bảng kết quả - FIX DÍNH CỘT -->
+            <Border Background="White" CornerRadius="12"
+                    BorderBrush="#E2E8F0" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Background="#F1F5F9" Padding="16,12"
+                            CornerRadius="12,12,0,0">
+                        <TextBlock Text="{Binding TieuDeBang}"
+                                   FontWeight="SemiBold" Foreground="#1E293B" FontSize="14"/>
+                    </Border>
+
+                    <!-- Thêm ScrollViewer để cuộn ngang khi bảng quá rộng -->
+                    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <DataGrid 
+                              ItemsSource="{Binding KetQua}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              BorderThickness="0"
+                              Margin="0"
+                              RowHeight="48"
+                              ColumnHeaderHeight="50"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              Background="White"
+                              FontSize="13"
+                              MinWidth="1000">
+
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#F8FAFC"/>
+                                    <Setter Property="Foreground" Value="#1E293B"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Padding" Value="16,12"/>
+                                    <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                                    <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                                    <Setter Property="FontSize" Value="13"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+
+                            <DataGrid.CellStyle>
+                                <Style TargetType="DataGridCell">
+                                    <Setter Property="Padding" Value="16,12"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="FontSize" Value="13"/>
+                                </Style>
+                            </DataGrid.CellStyle>
+
+                            <DataGrid.RowStyle>
+                                <Style TargetType="DataGridRow">
+                                    <Style.Triggers>
+                                        <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                                            <Setter Property="Background" Value="White"/>
+                                        </Trigger>
+                                        <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                                            <Setter Property="Background" Value="#F8FAFC"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </DataGrid.RowStyle>
+
+                            <DataGrid.Columns>
+                                <!-- Cột Loại phiếu - Width cố định -->
+                                <DataGridTextColumn Header="Loại phiếu" Binding="{Binding LoaiPhieu}" Width="110"/>
+
+                                <!-- Cột Mã phiếu -->
+                                <DataGridTextColumn Header="Mã phiếu" Binding="{Binding MaPhieu}" Width="80"/>
+
+                                <!-- Cột Ngày thực hiện -->
+                                <DataGridTextColumn Header="Ngày thực hiện" Binding="{Binding NgayThucHien, StringFormat={}{0:dd/MM/yyyy HH:mm}}" Width="150"/>
+
+                                <!-- Cột Đối tác -->
+                                <DataGridTextColumn Header="Đối tác" Binding="{Binding DoiTac}" Width="200"/>
+
+                                <!-- Cột Tên hàng - Rộng nhất -->
+                                <DataGridTextColumn Header="Tên hàng" Binding="{Binding TenHang}" Width="250"/>
+
+                                <!-- Cột Số lượng -->
+                                <DataGridTextColumn Header="Số lượng" Binding="{Binding SoLuong}" Width="90"/>
+
+                                <!-- Cột Đơn giá -->
+                                <DataGridTextColumn Header="Đơn giá (₫)" Binding="{Binding DonGia, StringFormat={}{0:N0}}" Width="130"/>
+
+                                <!-- Cột Thành tiền -->
+                                <DataGridTextColumn Header="Thành tiền (₫)" Binding="{Binding ThanhTien, StringFormat={}{0:N0}}" Width="150"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

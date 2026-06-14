@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="ca99a078f01b4e73923b7a6d58321a54" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="QLHangTonKhoModel.ChiTietNhap" Width="1.5" PointX="5.25" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLHangTonKhoModel.ChiTietXuat" Width="1.5" PointX="8.25" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLHangTonKhoModel.DonViTinh" Width="1.5" PointX="0.75" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLHangTonKhoModel.HangHoa" Width="1.5" PointX="3" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLHangTonKhoModel.LoaiHang" Width="1.5" PointX="0.75" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLHangTonKhoModel.NhaCungCap" Width="1.5" PointX="0.75" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLHangTonKhoModel.NhomQuyen" Width="1.5" PointX="5.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLHangTonKhoModel.PhieuNhap" Width="1.5" PointX="3" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLHangTonKhoModel.PhieuXuat" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLHangTonKhoModel.TaiKhoan" Width="1.5" PointX="8" PointY="9.125" IsExpanded="true" />
+        <AssociationConnector Association="QLHangTonKhoModel.FK_CTNhap_HangHoa" ManuallyRouted="false" />
+        <AssociationConnector Association="QLHangTonKhoModel.FK_CTNhap_PhieuNhap" ManuallyRouted="false" />
+        <AssociationConnector Association="QLHangTonKhoModel.FK_CTXuat_HangHoa" ManuallyRouted="false" />
+        <AssociationConnector Association="QLHangTonKhoModel.FK_CTXuat_PhieuXuat" ManuallyRouted="false" />
+        <AssociationConnector Association="QLHangTonKhoModel.FK_HangHoa_DonViTinh" ManuallyRouted="false" />
+        <AssociationConnector Association="QLHangTonKhoModel.FK_HangHoa_LoaiHang" ManuallyRouted="false" />
+        <AssociationConnector Association="QLHangTonKhoModel.FK_PhieuNhap_NCC" ManuallyRouted="false" />
+        <AssociationConnector Association="QLHangTonKhoModel.FK_TaiKhoan_NhomQuyen" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
